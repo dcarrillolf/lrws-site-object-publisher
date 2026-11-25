@@ -1,0 +1,114 @@
+.sfp {
+	padding: 1rem 1.5rem;
+}
+
+.sfp .sfp-section {
+	margin-bottom: 2rem;
+}
+
+.sfp .sfp-filters {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 1.5rem;
+	margin-bottom: 1rem;
+}
+
+.sfp .sfp-filters .form-group {
+	margin-bottom: 0;
+}
+
+.sfp .sfp-filters .form-control {
+	min-width: 18rem;
+}
+
+.sfp .sfp-filters .form-text {
+	margin-top: -0.25rem;
+	max-width: 22rem;
+}
+
+.sfp .sfp-buttons {
+	align-items: center;
+	display: flex;
+	gap: 0.5rem;
+}
+
+.sfp .sfp-buttons .lexicon-icon {
+	margin-right: 0.25rem;
+}
+
+.sfp .sfp-check {
+	width: 2rem;
+}
+
+.sfp .sfp-table td,
+.sfp .sfp-table th {
+	vertical-align: middle;
+}
+
+.sfp .sfp-table .label + .label {
+	margin-left: 0.25rem;
+}
+
+.sfp .sfp-id {
+	font-family: monospace;
+	font-weight: 600;
+}
+
+.sfp .sfp-info {
+	font-size: 0.875rem;
+	margin-bottom: 0.5rem;
+}
+
+.sfp .sfp-usages-header {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	justify-content: space-between;
+}
+
+.sfp .sfp-running-alert .sfp-running-header {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.sfp .sfp-running-alert .sfp-running-buttons {
+	margin-left: auto;
+}
+
+.sfp .sfp-running-meta,
+.sfp .sfp-progress-info {
+	font-size: 0.875rem;
+	margin: 0.25rem 0;
+}
+
+.sfp .sfp-progress {
+	height: 0.75rem;
+	margin: 0.5rem 0 0.25rem;
+}
+
+.sfp .sfp-block {
+	margin-bottom: 1rem;
+}
+
+.sfp .sfp-execution-row {
+	cursor: pointer;
+}
+
+.sfp .sfp-detail > td {
+	background-color: var(--light, #f7f8f9);
+}
+
+.sfp .sfp-errors {
+	font-size: 0.75rem;
+	max-height: 16rem;
+	overflow: auto;
+	white-space: pre-wrap;
+}
+
+.sfp .sfp-check .custom-control {
+	margin: 0;
+}
