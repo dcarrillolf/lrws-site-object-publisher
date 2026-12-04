@@ -94,14 +94,11 @@ public class DisplayPageCanonicalLayoutSEOLinkManager
 	private String[] _getFriendlyURLSeparators(Layout layout)
 		throws PortalException {
 
-		ServiceContext serviceContext =
-			ServiceContextThreadLocal.getServiceContext();
-
-		if (serviceContext == null) {
+		if ((layout == null) || !layout.isTypeAssetDisplay()) {
 			return new String[0];
 		}
 
-		HttpServletRequest httpServletRequest = serviceContext.getRequest();
+		HttpServletRequest httpServletRequest = _getHttpServletRequest();
 
 		if ((httpServletRequest == null) ||
 			(httpServletRequest.getAttribute(
@@ -128,28 +125,24 @@ public class DisplayPageCanonicalLayoutSEOLinkManager
 		String href = layoutSEOLink.getHref();
 
 		for (String friendlyURLSeparator : friendlyURLSeparators) {
-			if (Validator.isNull(friendlyURLSeparator)) {
+			if (Validator.isBlank(friendlyURLSeparator)) {
 				continue;
 			}
 
-			String token = "/" + friendlyURLSeparator.trim() + "/";
+			String token = "/" + friendlyURLSeparator + "/";
 
 			if ((href != null) && href.contains(token)) {
-				String rewrittenHref = StringUtil.replaceFirst(
-					href, token, "/");
+				String rewrittenHref = StringUtil.replaceFirst(href, token, "/");
 
 				return new LayoutSEOLink() {
-
 					@Override
 					public String getHref() {
 						return rewrittenHref;
 					}
-
 					@Override
 					public String getHrefLang() {
 						return layoutSEOLink.getHrefLang();
 					}
-
 					@Override
 					public Relationship getRelationship() {
 						return layoutSEOLink.getRelationship();
@@ -160,6 +153,17 @@ public class DisplayPageCanonicalLayoutSEOLinkManager
 		}
 
 		return layoutSEOLink;
+	}
+
+	private HttpServletRequest _getHttpServletRequest() {
+		ServiceContext serviceContext =
+				ServiceContextThreadLocal.getServiceContext();
+
+		if (serviceContext != null) {
+			return serviceContext.getRequest();
+		}
+
+		return null;
 	}
 
 	@Reference
